@@ -1,0 +1,2119 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>سماء المتحدة لتأجير السيارات - نظام الموارد البشرية والرواتب</title>
+  <meta name="theme-color" content="#1e293b">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;600;700;800&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --sama-bg: #f3f7fa;
+      --sama-surface: #ffffff;
+      --sama-border: #cbd5e1;
+      --sama-text: #0f172a;
+      --sama-primary: #1e293b;
+      --sama-primary-dark: #0f172a;
+      --sama-accent: #eab308;
+      --sama-accent-hover: #ca8a04;
+      --sama-blue: #2563eb;
+      --sama-font-main: "IBM Plex Sans Arabic", "Cairo", system-ui, -apple-system, sans-serif;
+    }
+
+    html, body {
+      font-family: var(--sama-font-main);
+      background-color: var(--sama-bg);
+      color: var(--sama-text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, h4, .font-heading {
+      font-family: "Cairo", "IBM Plex Sans Arabic", sans-serif;
+      color: var(--sama-text);
+    }
+
+    strong, .num-tabular, input[type="number"] {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sama-card {
+      background-color: var(--sama-surface);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 18px;
+      box-shadow: 0 4px 18px rgba(15, 23, 42, 0.04);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .sama-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 4px;
+      background: linear-gradient(90deg, var(--sama-accent) 0%, var(--sama-blue) 100%);
+      opacity: 0.85;
+    }
+
+    .sama-btn-primary {
+      background-color: var(--sama-primary);
+      color: #ffffff;
+      transition: all 0.2s ease;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .sama-btn-primary:hover {
+      background-color: var(--sama-primary-dark);
+      transform: translateY(-1px);
+    }
+
+    .sama-btn-accent {
+      background-color: var(--sama-accent);
+      color: #0f172a;
+      transition: all 0.2s ease;
+    }
+
+    .sama-btn-accent:hover {
+      background-color: var(--sama-accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .sama-input {
+      background-color: var(--sama-surface);
+      border: 1px solid #cbd5e1;
+      color: var(--sama-text);
+      border-radius: 12px;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .sama-input:focus {
+      outline: none;
+      border-color: var(--sama-blue);
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.15);
+    }
+
+    .car-theme-bg {
+      background-image: radial-gradient(circle at 10% 20%, rgba(37, 99, 235, 0.03) 0%, transparent 40%),
+                        radial-gradient(circle at 90% 80%, rgba(234, 179, 8, 0.03) 0%, transparent 40%);
+    }
+
+    @media print {
+      body {
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      body > .max-w-6xl {
+        display: none !important;
+      }
+      #payslipModal {
+        display: block !important;
+        position: static !important;
+        background: #ffffff !important;
+        padding: 0 !important;
+      }
+      #payslipModal .no-print {
+        display: none !important;
+      }
+      #payslipPrintableBox {
+        box-shadow: none !important;
+        border: 1px solid #cbd5e1 !important;
+        max-width: 100% !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen p-4 sm:p-6 car-theme-bg">
+  <div class="max-w-6xl mx-auto space-y-6">
+
+    <!-- شاشة تسجيل الدخول -->
+    <section id="loginScreen" class="max-w-md mx-auto sama-card p-6 space-y-5 mt-6 border-t-4 border-amber-500">
+      <div class="flex flex-col items-center text-center space-y-2 pb-2 border-b border-slate-100">
+        <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-slate-100 text-[11px] font-bold text-slate-700 border border-slate-200">
+          <svg class="w-3.5 h-3.5 text-amber-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.5 16c-.83 0-1.5-.67-1.5-1s.67-1 1.5-1 1.5.67 1.5 1-.67 1-1.5 1zm11 0c-.83 0-1.5-.67-1.5-1s.67-1 1.5-1 1.5.67 1.5 1-.67 1-1.5 1zM5 11l1.27-3.82c.14-.4.51-.68.94-.68h9.58c.43 0 .8.28.94.68L19 11H5z"/>
+          </svg>
+          تأجير سيارات • CAR RENTAL SYSTEM
+        </div>
+
+        <img src="logo.jpeg" data-sama-logo alt="سماء SAMA المتحدة لتأجير السيارات"
+          class="h-32 w-auto max-w-full object-contain rounded-xl p-1 bg-white border border-slate-200 shadow-sm mt-1">
+        <span class="text-xs font-semibold text-amber-600">مؤسسة سماء المتحدة لتأجير السيارات • جدة</span>
+        <h1 class="text-xl font-bold text-slate-900">تسجيل الدخول إلى النظام</h1>
+        <p class="text-xs text-slate-500">أدخل اسم المستخدم وكلمة المرور للوصول إلى حسابك.</p>
+      </div>
+
+      <div id="loginErrorBox" class="hidden rounded-xl p-3 text-xs font-medium bg-rose-50 text-rose-800 border border-rose-200"></div>
+      <div id="loginInfoBox" class="hidden rounded-xl p-3 text-xs font-medium bg-amber-50 text-amber-950 border border-amber-200"></div>
+
+      <form id="loginForm" onsubmit="handleLogin(event)" class="space-y-3.5 text-xs">
+        <div>
+          <label for="loginUsername" class="block text-slate-700 font-semibold mb-1">اسم المستخدم</label>
+          <input id="loginUsername" type="text" required autocomplete="username" dir="ltr" placeholder="admin"
+            class="w-full sama-input px-3.5 py-2.5 text-left">
+        </div>
+
+        <div>
+          <label for="loginPassword" class="block text-slate-700 font-semibold mb-1">كلمة المرور</label>
+          <input id="loginPassword" type="password" required autocomplete="current-password" dir="ltr" placeholder="123456"
+            class="w-full sama-input px-3.5 py-2.5 text-left">
+        </div>
+
+        <button type="submit"
+          class="w-full py-2.5 px-4 rounded-xl sama-btn-primary text-sm font-semibold transition flex items-center justify-center gap-2">
+          <svg class="w-4 h-4 text-amber-400" fill="currentColor" viewBox="0 0 20 20">
+            <path fill-rule="evenodd" d="M3 3a1 1 0 011 1v12a1 1 0 11-2 0V4a1 1 0 011-1zm7.707 3.293a1 1 0 010 1.414L9.414 9H17a1 1 0 110 2H9.414l1.293 1.293a1 1 0 01-1.414 1.414l-3-3a1 1 0 010-1.414l3-3a1 1 0 011.414 0z" clip-rule="evenodd"/>
+          </svg>
+          دخول النظام
+        </button>
+      </form>
+
+      <div class="flex items-center justify-between gap-2 text-[11px] text-slate-600 pt-1">
+        <span>تحديث صورة اللوقو:</span>
+        <label class="cursor-pointer px-2.5 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-800 font-semibold border border-slate-300">
+          اختيار ملف الشعار
+          <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+        </label>
+      </div>
+
+      <div class="rounded-xl bg-slate-50 border border-slate-200 p-3 text-[11px] text-slate-600 space-y-1.5">
+        <strong class="block text-slate-800">بيانات الدخول المعتمدة:</strong>
+        <div>• المدير: اسم المستخدم <strong class="text-slate-900">admin</strong> — كلمة المرور <strong class="text-slate-900">123456</strong></div>
+        <div>• موظف 1: اسم المستخدم <strong class="text-slate-900">emp1</strong> — كلمة المرور <strong class="text-slate-900">123456</strong></div>
+        <div>• موظف 2: اسم المستخدم <strong class="text-slate-900">emp2</strong> — كلمة المرور <strong class="text-slate-900">123456</strong></div>
+        <div class="pt-1.5 flex flex-wrap gap-2">
+          <button type="button" onclick="quickFillLogin('admin', '123456', true)"
+            class="px-2.5 py-1 rounded-lg bg-slate-800 text-white font-semibold hover:bg-slate-900">
+            دخول سريع كمدير
+          </button>
+          <button type="button" onclick="quickFillLogin('emp1', '123456', false)"
+            class="px-2.5 py-1 rounded-lg bg-white border border-slate-300 text-slate-800 font-semibold hover:bg-slate-100">
+            تعبئة موظف 1
+          </button>
+          <button type="button" onclick="restoreDefaultAccountsFromLogin()"
+            class="px-2.5 py-1 rounded-lg bg-amber-50 border border-amber-300 text-amber-900 font-semibold hover:bg-amber-100">
+            استعادة الحسابات الافتراضية
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- التطبيق بعد تسجيل الدخول -->
+    <div id="authenticatedApp" class="hidden space-y-6">
+
+      <!-- الهيدر -->
+      <header class="sama-card p-5 sm:p-6 overflow-hidden">
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none flex items-center justify-center">
+          <svg class="w-96 h-96 text-slate-900" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99z"/>
+          </svg>
+        </div>
+
+        <div class="relative grid grid-cols-1 md:grid-cols-3 items-center gap-5">
+          <!-- اليمين: بيانات الحساب وتفاصيل الجلسة -->
+          <div class="flex flex-col gap-1 text-right order-2 md:order-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="activeRoleBadge" class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-800 border border-slate-200">-</span>
+              <span class="inline-flex items-center gap-1 text-xs text-amber-600 font-bold bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                <svg class="w-3 h-3" fill="currentColor" viewBox="0 0 20 20"><path d="M8 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM15 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0z"/><path d="M3 4a1 1 0 00-1 1v10a1 1 0 001 1h1.05a2.5 2.5 0 014.9 0H11a2.5 2.5 0 014.9 0H17a1 1 0 001-1v-5a1 1 0 00-.293-.707l-4-4A1 1 0 0013 5H3zm10 3.414L15.586 10H13V7.414z"/></svg>
+                نظام التأجير والـ HR
+              </span>
+            </div>
+            <h1 id="activeUserTitle" class="text-base sm:text-lg font-extrabold text-slate-900 mt-1">-</h1>
+            <span id="currentSystemDateLabel" class="text-[11px] text-slate-500 font-medium"></span>
+          </div>
+
+          <!-- المنتصف: اسم المؤسسة -->
+          <div class="text-center order-1 md:order-2 space-y-1.5">
+            <div class="inline-flex items-center gap-1.5 text-xs font-bold text-amber-600 tracking-wider bg-amber-50/70 border border-amber-200/80 px-3 py-1 rounded-full">
+              <svg class="w-3.5 h-3.5 text-amber-600" fill="currentColor" viewBox="0 0 24 24">
+                <path d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99z"/>
+              </svg>
+              تأجير السيارات • CAR RENTAL
+            </div>
+            <h2 class="text-lg sm:text-2xl font-extrabold text-slate-900 leading-tight">
+              مؤسسة سماء المتحدة لتأجير السيارات
+            </h2>
+            <p class="text-[11px] sm:text-xs text-slate-500 font-semibold">
+              نظام الموارد البشرية، الرواتب، وإدارة الفروع • فرع جدة الرئيسي
+            </p>
+          </div>
+
+          <!-- أقصى اليسار: اللوقو مكبّر -->
+          <div class="flex items-center justify-center md:justify-end order-3">
+            <div class="relative group">
+              <div class="absolute -inset-1 bg-gradient-to-r from-amber-400 to-blue-500 rounded-2xl blur opacity-25 group-hover:opacity-40 transition"></div>
+              <img src="logo.jpeg" data-sama-logo alt="سماء SAMA المتحدة لتأجير السيارات"
+                class="relative h-28 sm:h-36 w-auto max-w-full object-contain rounded-xl border-2 border-amber-400 bg-white p-2 shadow-md">
+            </div>
+          </div>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-4 mt-4 border-t border-slate-100 text-xs">
+          <div id="adminModeSwitchers" class="hidden flex flex-wrap items-center gap-2">
+            <label class="cursor-pointer px-3 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 font-semibold transition flex items-center gap-1.5">
+              <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+              تغيير اللوقو
+              <input type="file" accept="image/*" onchange="handleLogoUpload(event)" class="hidden">
+            </label>
+            <button id="btnShowAdmin" type="button" onclick="setAdminTab('admin')"
+              class="px-4 py-2 rounded-xl sama-btn-primary font-semibold transition">
+              لوحة تحكم المدير
+            </button>
+            <button id="btnShowMobile" type="button" onclick="setAdminTab('mobile')"
+              class="px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-semibold transition">
+              معاينة صفحة موظف
+            </button>
+            <button type="button" onclick="resetSystemFresh()"
+              class="px-3 py-2 rounded-xl border border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100 font-semibold transition">
+              إعادة ضبط البيانات
+            </button>
+          </div>
+
+          <button type="button" onclick="handleLogout()"
+            class="px-4 py-2 rounded-xl border border-rose-200 bg-rose-50 hover:bg-rose-100 text-rose-700 text-xs font-semibold transition ms-auto flex items-center gap-1">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/></svg>
+            تسجيل الخروج
+          </button>
+        </div>
+      </header>
+
+      <div id="appAlert" class="hidden rounded-xl p-3.5 text-xs font-medium"></div>
+
+      <!-- لوحة المدير -->
+      <div id="adminSection" class="hidden space-y-6">
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+          <div class="sama-card p-4">
+            <span class="text-slate-500 block">إجمالي الموظفين</span>
+            <strong id="kpiEmployeesCount" class="text-xl text-slate-900 mt-1 block">0</strong>
+          </div>
+          <div class="sama-card p-4">
+            <span class="text-slate-500 block">طلبات بانتظار الاعتماد</span>
+            <strong id="kpiPendingRequests" class="text-xl text-amber-600 mt-1 block">0</strong>
+          </div>
+          <div class="sama-card p-4">
+            <span class="text-slate-500 block">سجلات الحضور والانصراف</span>
+            <strong id="kpiAttendanceCount" class="text-xl text-slate-800 mt-1 block">0</strong>
+          </div>
+          <div class="sama-card p-4">
+            <span class="text-slate-500 block">إجمالي الرواتب الإجمالية</span>
+            <strong id="kpiTotalPayroll" class="text-xl text-amber-600 mt-1 block">0.00 ر.س</strong>
+          </div>
+        </div>
+
+        <!-- قسم متابعة الأسطول والمركبات المؤجرة -->
+        <section class="sama-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-semibold text-amber-700">إدارة التشغيل والمركبات</span>
+              <h2 class="text-base font-bold text-slate-900">متابعة الأسطول والمركبات المؤجرة</h2>
+            </div>
+            <button type="button" onclick="resetVehicleForm()"
+              class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-700 hover:bg-slate-50 font-medium">
+              مركبة جديدة
+            </button>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <span class="text-slate-500 block">إجمالي المركبات</span>
+              <strong id="fleetTotalCount" class="text-base text-slate-900 mt-0.5 block">0</strong>
+            </div>
+            <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3">
+              <span class="text-amber-900 block">مؤجرة حالياً</span>
+              <strong id="fleetRentedCount" class="text-base text-amber-900 mt-0.5 block">0</strong>
+            </div>
+            <div class="rounded-xl bg-emerald-50/70 border border-emerald-200 p-3">
+              <span class="text-emerald-900 block">متاحة للتأجير</span>
+              <strong id="fleetAvailableCount" class="text-base text-emerald-900 mt-0.5 block">0</strong>
+            </div>
+            <div class="rounded-xl bg-rose-50/70 border border-rose-200 p-3">
+              <span class="text-rose-900 block">في الصيانة</span>
+              <strong id="fleetMaintenanceCount" class="text-base text-rose-900 mt-0.5 block">0</strong>
+            </div>
+          </div>
+
+          <form id="vehicleForm" onsubmit="handleSaveVehicle(event)" class="rounded-2xl border border-slate-200 bg-slate-50/80 p-3.5 space-y-3 text-xs">
+            <input type="hidden" id="vehId" value="">
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="vehPlate" class="block text-slate-700 font-semibold mb-1">رقم اللوحة</label>
+                <input id="vehPlate" type="text" required placeholder="مثال: أ ب ج 1234"
+                  class="w-full sama-input px-3 py-2">
+              </div>
+
+              <div>
+                <label for="vehModel" class="block text-slate-700 font-semibold mb-1">نوع وموديل المركبة</label>
+                <input id="vehModel" type="text" required placeholder="مثال: هيونداي إلنترا 2025"
+                  class="w-full sama-input px-3 py-2">
+              </div>
+
+              <div>
+                <label for="vehBranchId" class="block text-slate-700 font-semibold mb-1">الفرع</label>
+                <select id="vehBranchId" class="w-full sama-input px-3 py-2">
+                  <option value="hq">الإدارة العامة</option>
+                  <option value="quraysh">فرع قريش</option>
+                  <option value="palestine">فرع فلسطين</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="vehStatus" class="block text-slate-700 font-semibold mb-1">حالة المركبة</label>
+                <select id="vehStatus" class="w-full sama-input px-3 py-2">
+                  <option value="rented">مؤجرة</option>
+                  <option value="available">متاحة</option>
+                  <option value="maintenance">في الصيانة</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="vehRenter" class="block text-slate-700 font-semibold mb-1">المستأجر الحالي / ملاحظة</label>
+                <input id="vehRenter" type="text" placeholder="اسم المستأجر أو ملاحظة التشغيل"
+                  class="w-full sama-input px-3 py-2">
+              </div>
+
+              <div>
+                <label for="vehDueDate" class="block text-slate-700 font-semibold mb-1">تاريخ انتهاء العقد / الموعد</label>
+                <input id="vehDueDate" type="date"
+                  class="w-full sama-input px-3 py-2">
+              </div>
+            </div>
+
+            <div class="flex items-center justify-end">
+              <button type="submit"
+                class="px-5 py-2 rounded-xl sama-btn-primary font-semibold transition">
+                حفظ بيانات المركبة
+              </button>
+            </div>
+          </form>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 text-xs pt-1">
+            <span class="font-bold text-slate-800">قائمة المركبات والأسطول</span>
+            <div class="flex flex-wrap items-center gap-2">
+              <select id="fleetBranchFilter" onchange="renderFleetList()" class="sama-input px-3 py-1.5">
+                <option value="all">جميع الفروع</option>
+                <option value="hq">الإدارة العامة</option>
+                <option value="quraysh">فرع قريش</option>
+                <option value="palestine">فرع فلسطين</option>
+              </select>
+              <select id="fleetStatusFilter" onchange="renderFleetList()" class="sama-input px-3 py-1.5">
+                <option value="all">جميع الحالات</option>
+                <option value="rented">مؤجرة</option>
+                <option value="available">متاحة</option>
+                <option value="maintenance">في الصيانة</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="fleetListContainer" class="space-y-2.5 text-xs"></div>
+        </section>
+
+        <section class="sama-card p-5 space-y-4">
+          <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-semibold text-slate-500">تحكم المدير بالموظفين والصلاحيات</span>
+              <h2 id="empFormTitle" class="text-base font-bold text-slate-900">إضافة موظف جديد وهيكلة راتبه وموقعه</h2>
+            </div>
+            <button type="button" onclick="resetEmployeeForm()"
+              class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white text-xs text-slate-700 hover:bg-slate-50 font-medium">
+              موظف جديد
+            </button>
+          </div>
+
+          <form id="employeeForm" onsubmit="handleSaveEmployee(event)" class="space-y-4 text-xs">
+            <input type="hidden" id="empId" value="">
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="empFullName" class="block text-slate-700 font-semibold mb-1">اسم الموظف الكامل</label>
+                <input id="empFullName" type="text" required placeholder="مثال: خالد العتيبي"
+                  class="w-full sama-input px-3 py-2">
+              </div>
+
+              <div>
+                <label for="empCode" class="block text-slate-700 font-semibold mb-1">الرقم الوظيفي</label>
+                <input id="empCode" type="text" required placeholder="مثال: SAMA-103"
+                  class="w-full sama-input px-3 py-2">
+              </div>
+
+              <div>
+                <label for="empNationality" class="block text-slate-700 font-semibold mb-1">الجنسية</label>
+                <input id="empNationality" type="text" placeholder="مثال: سعودي"
+                  class="w-full sama-input px-3 py-2">
+              </div>
+
+              <div>
+                <label for="empUsername" class="block text-slate-700 font-semibold mb-1">اسم مستخدم دخول الموظف</label>
+                <input id="empUsername" type="text" required placeholder="مثال: emp3"
+                  class="w-full sama-input px-3 py-2">
+              </div>
+
+              <div>
+                <label for="empPassword" class="block text-slate-700 font-semibold mb-1">كلمة مرور الموظف</label>
+                <input id="empPassword" type="text" required placeholder="مثال: 123456"
+                  class="w-full sama-input px-3 py-2">
+              </div>
+
+              <div>
+                <label for="empHireDate" class="block text-slate-700 font-semibold mb-1">تاريخ المباشرة</label>
+                <input id="empHireDate" type="date" required
+                  class="w-full sama-input px-3 py-2">
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-amber-200/80 bg-amber-50/40 p-3.5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-slate-800">تفاصيل الراتب الأساسي والبدلات</h3>
+                <span id="formComputedGrossLabel" class="text-xs font-bold text-amber-800">الراتب الإجمالي: 0.00 ر.س</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div>
+                  <label for="empBasicSalary" class="block text-slate-700 font-semibold mb-1">الراتب الأساسي (ر.س)</label>
+                  <input id="empBasicSalary" type="number" step="0.01" min="0" required value="4000"
+                    oninput="updateFormGrossPreview()" class="w-full sama-input px-3 py-2">
+                </div>
+
+                <div>
+                  <label for="empHousingAllowance" class="block text-slate-700 font-semibold mb-1">بدل السكن (ر.س)</label>
+                  <input id="empHousingAllowance" type="number" step="0.01" min="0" value="1000"
+                    oninput="updateFormGrossPreview()" class="w-full sama-input px-3 py-2">
+                </div>
+
+                <div>
+                  <label for="empTransportAllowance" class="block text-slate-700 font-semibold mb-1">بدل النقل (ر.س)</label>
+                  <input id="empTransportAllowance" type="number" step="0.01" min="0" value="500"
+                    oninput="updateFormGrossPreview()" class="w-full sama-input px-3 py-2">
+                </div>
+
+                <div>
+                  <label for="empOtherAllowance" class="block text-slate-700 font-semibold mb-1">بدلات أخرى (ر.س)</label>
+                  <input id="empOtherAllowance" type="number" step="0.01" min="0" value="0"
+                    oninput="updateFormGrossPreview()" class="w-full sama-input px-3 py-2">
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="empLeaveBalance" class="block text-slate-700 font-semibold mb-1">رصيد الإجازات (يوم)</label>
+                  <input id="empLeaveBalance" type="number" step="0.5" min="0" value="21" required
+                    class="w-full sama-input px-3 py-2">
+                </div>
+              </div>
+            </div>
+
+            <div class="rounded-2xl border border-slate-200 bg-slate-50/90 p-3.5 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <h3 class="text-sm font-bold text-slate-800">موقع العمل ونطاق GPS للموظف</h3>
+                <div class="flex flex-wrap items-center gap-2">
+                  <button type="button" onclick="applyBranchCoordinates()"
+                    class="px-2.5 py-1.5 rounded-lg bg-white border border-slate-300 text-slate-700 hover:bg-slate-100 font-medium">
+                    مطابقة إحداثيات الفرع
+                  </button>
+                  <button type="button" onclick="captureCurrentGpsForEmployee()"
+                    class="px-2.5 py-1.5 rounded-lg sama-btn-primary font-medium">
+                    التقاط موقعي الحالي
+                  </button>
+                </div>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-4 gap-3">
+                <div>
+                  <label for="empBranchId" class="block text-slate-700 font-semibold mb-1">الفرع / الموقع المعتمد</label>
+                  <select id="empBranchId" onchange="onBranchSelectionChange()" required
+                    class="w-full sama-input px-3 py-2">
+                    <option value="hq">الإدارة العامة</option>
+                    <option value="quraysh">فرع قريش</option>
+                    <option value="palestine">فرع فلسطين</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="empRadius" class="block text-slate-700 font-semibold mb-1">نطاق السماح (متر)</label>
+                  <input id="empRadius" type="number" min="10" max="10000" placeholder="150"
+                    class="w-full sama-input px-3 py-2">
+                </div>
+
+                <div>
+                  <label for="empLat" class="block text-slate-700 font-semibold mb-1">خط العرض (Latitude)</label>
+                  <input id="empLat" type="number" step="any" placeholder="مثال: 21.5433"
+                    class="w-full sama-input px-3 py-2">
+                </div>
+
+                <div>
+                  <label for="empLng" class="block text-slate-700 font-semibold mb-1">خط الطول (Longitude)</label>
+                  <input id="empLng" type="number" step="any" placeholder="مثال: 39.1728"
+                    class="w-full sama-input px-3 py-2">
+                </div>
+              </div>
+
+              <p id="branchCoordHint" class="text-[11px] text-slate-500"></p>
+            </div>
+
+            <div class="flex items-center justify-end">
+              <button type="submit"
+                class="px-6 py-2.5 rounded-xl sama-btn-primary font-semibold transition">
+                حفظ بيانات الموظف وحساب دخوله
+              </button>
+            </div>
+          </form>
+        </section>
+
+        <section class="sama-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <div>
+              <span class="text-xs font-semibold text-amber-700">الرواتب وحماية الأجور</span>
+              <h2 class="text-base font-bold text-slate-900">مسير الرواتب الشهري المفصل وقسائم الرواتب</h2>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <label for="payrollMonthInput" class="text-slate-600 font-semibold">شهر المسير:</label>
+              <input id="payrollMonthInput" type="month" value="2026-12" onchange="renderPayrollSheet()"
+                class="sama-input px-3 py-2">
+
+              <select id="payrollBranchFilter" onchange="renderPayrollSheet()"
+                class="sama-input px-3 py-2">
+                <option value="all">جميع المواقع</option>
+                <option value="hq">الإدارة العامة</option>
+                <option value="quraysh">فرع قريش</option>
+                <option value="palestine">فرع فلسطين</option>
+              </select>
+
+              <button type="button" onclick="exportPayrollCsv()"
+                class="px-3.5 py-2 rounded-xl sama-btn-accent font-semibold">
+                تصدير مسير CSV
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 sm:grid-cols-5 gap-3 text-xs">
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <span class="text-slate-500 block">الراتب الأساسي</span>
+              <strong id="payrollBasicSum" class="text-sm text-slate-900 mt-0.5 block">0.00 ر.س</strong>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <span class="text-slate-500 block">بدل السكن</span>
+              <strong id="payrollHousingSum" class="text-sm text-slate-900 mt-0.5 block">0.00 ر.س</strong>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <span class="text-slate-500 block">بدل النقل</span>
+              <strong id="payrollTransportSum" class="text-sm text-slate-900 mt-0.5 block">0.00 ر.س</strong>
+            </div>
+            <div class="rounded-xl bg-slate-50 border border-slate-200 p-3">
+              <span class="text-slate-500 block">بدلات أخرى</span>
+              <strong id="payrollOtherSum" class="text-sm text-amber-700 mt-0.5 block">0.00 ر.س</strong>
+            </div>
+            <div class="rounded-xl bg-amber-50/70 border border-amber-200 p-3 col-span-2 sm:col-span-1">
+              <span class="text-amber-900 block font-semibold">صافي الرواتب المستحقة</span>
+              <strong id="payrollNetSum" class="text-sm text-amber-950 mt-0.5 block">0.00 ر.س</strong>
+            </div>
+          </div>
+
+          <div class="overflow-x-auto">
+            <table class="w-full text-right border-collapse text-xs">
+              <thead>
+                <tr class="border-b border-slate-200 bg-slate-50 text-slate-700">
+                  <th class="py-2.5 px-2.5 font-semibold">الموظف</th>
+                  <th class="py-2.5 px-2.5 font-semibold">الراتب الأساسي</th>
+                  <th class="py-2.5 px-2.5 font-semibold">بدل السكن</th>
+                  <th class="py-2.5 px-2.5 font-semibold">بدل النقل</th>
+                  <th class="py-2.5 px-2.5 font-semibold">بدلات أخرى</th>
+                  <th class="py-2.5 px-2.5 font-semibold">الإجمالي</th>
+                  <th class="py-2.5 px-2.5 font-semibold">خصومات</th>
+                  <th class="py-2.5 px-2.5 font-semibold">الصافي</th>
+                  <th class="py-2.5 px-2.5 font-semibold">إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="payrollTableBody" class="divide-y divide-slate-100"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="sama-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900">الموظفون وحسابات دخولهم ونهاية الخدمة</h2>
+            <select id="adminEmpBranchFilter" onchange="renderEmployeesList()"
+              class="sama-input px-3 py-2 text-xs">
+              <option value="all">جميع المواقع (الإدارة العامة والفروع)</option>
+              <option value="hq">الإدارة العامة</option>
+              <option value="quraysh">فرع قريش</option>
+              <option value="palestine">فرع فلسطين</option>
+            </select>
+          </div>
+          <div id="employeesListContainer" class="space-y-2.5 text-xs"></div>
+        </section>
+
+        <section class="sama-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900">اعتماد أو رفض طلبات الإجازة والاستئذان</h2>
+            <select id="adminReqFilter" onchange="renderAdminRequests()"
+              class="sama-input px-3 py-2 text-xs">
+              <option value="all">جميع الطلبات</option>
+              <option value="pending" selected>قيد المراجعة</option>
+              <option value="approved">معتمد</option>
+              <option value="rejected">مرفوض</option>
+            </select>
+          </div>
+          <div id="adminRequestsContainer" class="space-y-2.5 text-xs"></div>
+        </section>
+
+        <section class="sama-card p-5 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-3">
+            <h2 class="text-base font-bold text-slate-900">سجلات الحضور والانصراف عبر GPS</h2>
+            <div class="flex flex-wrap items-center gap-2 text-xs">
+              <select id="attBranchFilter" onchange="renderAttendanceLogs()"
+                class="sama-input px-3 py-2">
+                <option value="all">جميع المواقع</option>
+                <option value="hq">الإدارة العامة</option>
+                <option value="quraysh">فرع قريش</option>
+                <option value="palestine">فرع فلسطين</option>
+              </select>
+              <input id="attDateFilter" type="date" onchange="renderAttendanceLogs()"
+                class="sama-input px-3 py-2">
+            </div>
+          </div>
+          <div id="attendanceLogsContainer" class="space-y-2.5 text-xs"></div>
+        </section>
+
+      </div>
+
+      <!-- صفحة الموظف الخاصة -->
+      <div id="mobileSection" class="hidden">
+        <section class="max-w-md mx-auto sama-card overflow-hidden">
+          <div style="background-color: var(--sama-primary);" class="text-white p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-xs text-slate-300 block">صفحتي الخاصة • سماء المتحدة</span>
+                <h2 id="mobileEmpName" class="text-base font-bold text-white">-</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span id="mobileEmpBranchBadge" class="px-2.5 py-1 text-xs rounded-full bg-amber-500/20 text-amber-200 border border-amber-400/30">
+                  الفرع
+                </span>
+                <img src="logo.jpeg" data-sama-logo alt="سماء SAMA المتحدة"
+                  class="h-14 w-auto object-contain rounded-lg bg-white p-1">
+              </div>
+            </div>
+
+            <div id="adminPreviewSelectorBox" class="hidden">
+              <label for="mobileEmpSelector" class="block text-xs text-slate-300 mb-1">معاينة صفحة الموظف:</label>
+              <select id="mobileEmpSelector" onchange="selectMobileEmployee(this.value)"
+                class="w-full rounded-xl bg-gray-900/60 text-white text-sm px-3 py-2 border border-slate-600">
+              </select>
+            </div>
+          </div>
+
+          <div class="p-4 space-y-4 text-xs">
+            <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50/90 space-y-3">
+              <div class="flex items-center justify-between">
+                <h3 class="text-sm font-bold text-slate-800">تسجيل الحضور والانصراف (GPS)</h3>
+                <span id="mobileGpsBadge" class="text-slate-500">جاهز</span>
+              </div>
+              <p id="mobileLocationDesc" class="text-slate-600 leading-relaxed"></p>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="recordAttendance('check_in')"
+                  class="py-2.5 px-3 rounded-xl sama-btn-accent text-sm font-semibold">
+                  تسجيل حضور
+                </button>
+                <button type="button" onclick="recordAttendance('check_out')"
+                  class="py-2.5 px-3 rounded-xl sama-btn-primary text-sm font-semibold">
+                  تسجيل انصراف
+                </button>
+              </div>
+            </div>
+
+            <div class="border border-slate-200 rounded-2xl p-3.5 bg-white space-y-3">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                <h3 class="text-sm font-bold text-slate-800">بياناتي الوظيفية</h3>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-medium">للقراءة فقط</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span class="text-slate-500 block">الراتب الإجمالي</span>
+                  <strong id="roSalary" class="text-sm text-slate-900 mt-0.5 block">0.00 ر.س</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span class="text-slate-500 block">رصيد الإجازات</span>
+                  <strong id="roLeave" class="text-sm text-slate-900 mt-0.5 block">0 يوم</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span class="text-slate-500 block">تاريخ المباشرة</span>
+                  <strong id="roHire" class="text-sm text-slate-900 mt-0.5 block">-</strong>
+                </div>
+                <div class="p-2.5 rounded-xl bg-slate-50 border border-slate-100">
+                  <span class="text-slate-500 block">نهاية الخدمة (الإجمالي)</span>
+                  <strong id="roEos" class="text-sm text-amber-700 mt-0.5 block">0.00 ر.س</strong>
+                </div>
+              </div>
+
+              <button type="button" onclick="openMyPayslip()"
+                class="w-full py-2 px-3 rounded-xl border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold transition">
+                عرض وطباعة قسيمة راتبي الحالية
+              </button>
+            </div>
+
+            <div class="border border-slate-200 rounded-2xl p-3.5 bg-white space-y-3">
+              <h3 class="text-sm font-bold text-slate-800">تقديم طلب إجازة أو استئذان</h3>
+
+              <form id="mobileLeaveForm" onsubmit="submitEmployeeRequest(event)" class="space-y-2.5">
+                <div>
+                  <label for="mReqType" class="block text-slate-600 mb-1">نوع الطلب</label>
+                  <select id="mReqType" class="w-full sama-input px-3 py-2">
+                    <option value="leave">طلب إجازة</option>
+                    <option value="permission">طلب استئذان</option>
+                  </select>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label for="mReqStart" class="block text-slate-600 mb-1">من تاريخ</label>
+                    <input id="mReqStart" type="date" required class="w-full sama-input px-2.5 py-2">
+                  </div>
+                  <div>
+                    <label for="mReqEnd" class="block text-slate-600 mb-1">إلى تاريخ</label>
+                    <input id="mReqEnd" type="date" required class="w-full sama-input px-2.5 py-2">
+                  </div>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2">
+                  <div>
+                    <label for="mReqDays" class="block text-slate-600 mb-1">المدة (أيام / ساعات)</label>
+                    <input id="mReqDays" type="number" step="0.5" min="0.5" value="1" required
+                      class="w-full sama-input px-2.5 py-2">
+                  </div>
+                  <div>
+                    <label for="mReqReason" class="block text-slate-600 mb-1">السبب</label>
+                    <input id="mReqReason" type="text" placeholder="مثال: مراجعة"
+                      class="w-full sama-input px-2.5 py-2">
+                  </div>
+                </div>
+
+                <button type="submit"
+                  class="w-full py-2.5 px-4 rounded-xl sama-btn-primary font-semibold">
+                  إرسال الطلب إلى الإدارة
+                </button>
+              </form>
+            </div>
+
+            <div class="border border-slate-200 rounded-2xl p-3.5 bg-slate-50 space-y-2">
+              <h3 class="text-xs font-bold text-slate-800">حالة طلباتي</h3>
+              <div id="mobileMyRequests" class="space-y-2"></div>
+            </div>
+          </div>
+        </section>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- نافذة قسيمة الراتب القابلة للطباعة -->
+  <div id="payslipModal" class="hidden fixed inset-0 z-50 bg-slate-900/50 p-4 sm:p-6 overflow-y-auto">
+    <div id="payslipPrintableBox" class="max-w-xl mx-auto sama-card p-6 space-y-5 mt-4">
+      <div class="space-y-3 border-b border-slate-200 pb-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 items-center gap-3">
+          <div class="no-print flex items-center gap-2 text-xs">
+            <button type="button" onclick="window.print()"
+              class="px-4 py-2 rounded-xl sama-btn-accent font-semibold">
+              طباعة القسيمة
+            </button>
+            <button type="button" onclick="closePayslipModal()"
+              class="px-3.5 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-100 font-semibold">
+              إغلاق
+            </button>
+          </div>
+
+          <div class="text-center">
+            <span class="text-xs font-semibold text-amber-700 block">مؤسسة سماء المتحدة لتأجير السيارات • جدة</span>
+            <h2 class="text-lg font-bold text-slate-900 mt-0.5">قسيمة راتب شهرية مفصلة</h2>
+            <p id="psMonthLabel" class="text-xs text-slate-500 mt-0.5">الشهر: -</p>
+          </div>
+
+          <div class="flex items-center justify-center sm:justify-end">
+            <img src="logo.jpeg" data-sama-logo alt="سماء SAMA المتحدة لتأجير السيارات"
+              class="h-20 w-auto max-w-full object-contain rounded-xl border border-slate-100 bg-white p-1">
+          </div>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 sm:grid-cols-3 gap-3 text-xs bg-slate-50 rounded-2xl p-3.5 border border-slate-200">
+        <div>
+          <span class="text-slate-500 block">اسم الموظف</span>
+          <strong id="psEmpName" class="text-slate-900 mt-0.5 block">-</strong>
+        </div>
+        <div>
+          <span class="text-slate-500 block">الرقم الوظيفي</span>
+          <strong id="psEmpCode" class="text-slate-900 mt-0.5 block">-</strong>
+        </div>
+        <div>
+          <span class="text-slate-500 block">الفرع</span>
+          <strong id="psBranchName" class="text-slate-900 mt-0.5 block">-</strong>
+        </div>
+        <div>
+          <span class="text-slate-500 block">الجنسية</span>
+          <strong id="psNationality" class="text-slate-900 mt-0.5 block">-</strong>
+        </div>
+        <div>
+          <span class="text-slate-500 block">تاريخ المباشرة</span>
+          <strong id="psHireDate" class="text-slate-900 mt-0.5 block">-</strong>
+        </div>
+        <div>
+          <span class="text-slate-500 block">رصيد الإجازات</span>
+          <strong id="psLeaveBalance" class="text-slate-900 mt-0.5 block">-</strong>
+        </div>
+      </div>
+
+      <div class="border border-slate-200 rounded-2xl overflow-hidden text-xs">
+        <table class="w-full text-right border-collapse">
+          <thead>
+            <tr class="bg-slate-100 text-slate-800 border-b border-slate-200">
+              <th class="py-2.5 px-4 font-semibold">البند المالي</th>
+              <th class="py-2.5 px-4 font-semibold text-left">المبلغ (ر.س)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-100">
+            <tr>
+              <td class="py-2.5 px-4 text-slate-700">الراتب الأساسي</td>
+              <td id="psBasicSalary" class="py-2.5 px-4 font-semibold text-slate-900 text-left">0.00 ر.س</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 text-slate-700">بدل السكن</td>
+              <td id="psHousingAllowance" class="py-2.5 px-4 font-semibold text-slate-900 text-left">0.00 ر.س</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 text-slate-700">بدل النقل</td>
+              <td id="psTransportAllowance" class="py-2.5 px-4 font-semibold text-slate-900 text-left">0.00 ر.س</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 text-amber-800">(+) بدلات أخرى</td>
+              <td id="psOtherAllowance" class="py-2.5 px-4 font-semibold text-amber-800 text-left">0.00 ر.س</td>
+            </tr>
+            <tr class="bg-slate-50/80">
+              <td class="py-2.5 px-4 font-bold text-slate-900">الراتب الإجمالي</td>
+              <td id="psGrossSalary" class="py-2.5 px-4 font-bold text-slate-900 text-left">0.00 ر.س</td>
+            </tr>
+            <tr>
+              <td class="py-2.5 px-4 text-rose-700">(-) الخصومات والسلف</td>
+              <td id="psDeductionAmount" class="py-2.5 px-4 font-semibold text-rose-700 text-left">0.00 ر.س</td>
+            </tr>
+            <tr class="bg-amber-50/80">
+              <td class="py-3 px-4 font-bold text-amber-950">صافي الراتب المستحق</td>
+              <td id="psNetSalary" class="py-3 px-4 font-bold text-sm text-amber-950 text-left">0.00 ر.س</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="grid grid-cols-2 gap-6 pt-3 text-xs">
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-800">توقيع الموظف</span>
+            <span class="text-[11px] text-slate-400">الاستلام والإقرار</span>
+          </div>
+          <div class="border-b border-dashed border-slate-400 pt-2"></div>
+        </div>
+
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/60 p-3.5 space-y-6">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-slate-800">توقيع المدير / الاعتماد</span>
+            <span class="text-[11px] text-slate-400">الختم والاعتماد</span>
+          </div>
+          <div class="border-b border-dashed border-slate-400 pt-2"></div>
+        </div>
+      </div>
+
+      <div class="flex items-center justify-between text-[11px] text-slate-500 pt-2 border-t border-slate-100">
+        <span>مؤسسة سماء المتحدة لتأجير السيارات</span>
+        <span id="psGeneratedAt">تاريخ الإصدار: -</span>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'sama_united_hr_logo_system_v2026_12_fleet';
+    const LOGO_STORAGE_KEY = 'sama_united_company_logo_data_v1';
+
+    const BRANCHES = {
+      hq: { id: 'hq', name: 'الإدارة العامة', latitude: 21.5433, longitude: 39.1728, radius: 150 },
+      quraysh: { id: 'quraysh', name: 'فرع قريش', latitude: 21.6015, longitude: 39.1420, radius: 150 },
+      palestine: { id: 'palestine', name: 'فرع فلسطين', latitude: 21.5310, longitude: 39.1680, radius: 150 }
+    };
+
+    const ADMIN_ACCOUNT = {
+      id: 'admin-1',
+      username: 'admin',
+      password: '123456',
+      fullName: 'مدير النظام • سماء المتحدة',
+      role: 'admin'
+    };
+
+    function applyLogoImage(src) {
+      if (!src) return;
+      document.querySelectorAll('img[data-sama-logo]').forEach((img) => {
+        img.src = src;
+      });
+    }
+
+    function loadSavedLogo() {
+      const savedLogo = localStorage.getItem(LOGO_STORAGE_KEY);
+      if (savedLogo) {
+        applyLogoImage(savedLogo);
+      }
+    }
+
+    function handleLogoUpload(event) {
+      const file = event.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        const result = String(reader.result || '');
+        if (!result.startsWith('data:image/')) return;
+        try {
+          localStorage.setItem(LOGO_STORAGE_KEY, result);
+        } catch (e) {}
+        applyLogoImage(result);
+        showAlert('تم تحديث وحفظ شعار المؤسسة بنجاح.', 'success');
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function computeEmployeeGross(emp) {
+      return Number(emp.basicSalary || 0)
+        + Number(emp.housingAllowance || 0)
+        + Number(emp.transportAllowance || 0)
+        + Number(emp.otherAllowance || 0);
+    }
+
+    function seedInitialEmployees() {
+      return [
+        {
+          id: 'emp-1',
+          fullName: 'أحمد الشهري',
+          code: 'SAMA-001',
+          username: 'emp1',
+          password: '123456',
+          role: 'employee',
+          nationality: 'سعودي',
+          branchId: 'hq',
+          basicSalary: 5000,
+          housingAllowance: 1500,
+          transportAllowance: 700,
+          otherAllowance: 300,
+          leaveBalance: 21,
+          hireDate: '2024-01-15',
+          customLat: null,
+          customLng: null,
+          customRadius: null
+        },
+        {
+          id: 'emp-2',
+          fullName: 'محمود حسن',
+          code: 'SAMA-002',
+          username: 'emp2',
+          password: '123456',
+          role: 'employee',
+          nationality: 'مصري',
+          branchId: 'quraysh',
+          basicSalary: 3200,
+          housingAllowance: 900,
+          transportAllowance: 500,
+          otherAllowance: 200,
+          leaveBalance: 21,
+          hireDate: '2025-03-01',
+          customLat: null,
+          customLng: null,
+          customRadius: null
+        }
+      ];
+    }
+
+    function seedInitialVehicles() {
+      return [
+        {
+          id: 'veh-1',
+          plate: 'س م أ 4821',
+          model: 'هيونداي أكسنت 2025',
+          branchId: 'hq',
+          status: 'rented',
+          renter: 'شركة الأفق للتجارة',
+          dueDate: '2026-12-28'
+        },
+        {
+          id: 'veh-2',
+          plate: 'س م أ 7390',
+          model: 'تويوتا كامري 2025',
+          branchId: 'quraysh',
+          status: 'available',
+          renter: 'جاهزة للتسليم',
+          dueDate: ''
+        },
+        {
+          id: 'veh-3',
+          plate: 'س م أ 9104',
+          model: 'نيسان صني 2024',
+          branchId: 'palestine',
+          status: 'maintenance',
+          renter: 'صيانة دورية وإطارات',
+          dueDate: '2026-12-16'
+        }
+      ];
+    }
+
+    let state = {
+      currentUser: null,
+      adminTab: 'admin',
+      selectedPreviewEmpId: 'emp-1',
+      employees: seedInitialEmployees(),
+      vehicles: seedInitialVehicles(),
+      requests: [],
+      attendance: [],
+      payrollAdjustments: {}
+    };
+
+    function normalizeCred(val) {
+      return String(val ?? '').trim().toLowerCase();
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        return true;
+      } catch (err) {
+        showAlert('تعذر حفظ البيانات في المتصفح: ' + err.message, 'error');
+        return false;
+      }
+    }
+
+    function loadState() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw) {
+        try {
+          const parsed = JSON.parse(raw);
+          const employees = Array.isArray(parsed.employees) && parsed.employees.length > 0
+            ? parsed.employees.map((e) => ({
+                ...e,
+                username: String(e.username || '').trim(),
+                password: String(e.password || '').trim(),
+                basicSalary: Number(e.basicSalary ?? e.totalSalary ?? 0),
+                housingAllowance: Number(e.housingAllowance ?? 0),
+                transportAllowance: Number(e.transportAllowance ?? 0),
+                otherAllowance: Number(e.otherAllowance ?? 0)
+              }))
+            : seedInitialEmployees();
+          state = {
+            currentUser: parsed.currentUser || null,
+            adminTab: parsed.adminTab || 'admin',
+            selectedPreviewEmpId: parsed.selectedPreviewEmpId || employees[0]?.id || null,
+            employees,
+            vehicles: Array.isArray(parsed.vehicles) ? parsed.vehicles : seedInitialVehicles(),
+            requests: Array.isArray(parsed.requests) ? parsed.requests : [],
+            attendance: Array.isArray(parsed.attendance) ? parsed.attendance : [],
+            payrollAdjustments: parsed.payrollAdjustments && typeof parsed.payrollAdjustments === 'object'
+              ? parsed.payrollAdjustments
+              : {}
+          };
+          return;
+        } catch (e) {}
+      }
+      state.employees = seedInitialEmployees();
+      state.vehicles = seedInitialVehicles();
+      state.selectedPreviewEmpId = state.employees[0]?.id || null;
+      state.currentUser = null;
+      saveState();
+    }
+
+    function restoreDefaultAccountsFromLogin() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = {
+        currentUser: null,
+        adminTab: 'admin',
+        selectedPreviewEmpId: 'emp-1',
+        employees: seedInitialEmployees(),
+        vehicles: seedInitialVehicles(),
+        requests: [],
+        attendance: [],
+        payrollAdjustments: {}
+      };
+      saveState();
+      document.getElementById('loginUsername').value = 'admin';
+      document.getElementById('loginPassword').value = '123456';
+      document.getElementById('loginErrorBox').classList.add('hidden');
+      const infoBox = document.getElementById('loginInfoBox');
+      infoBox.textContent = 'تمت استعادة الحسابات الافتراضية (admin / 123456) بنجاح. يمكنك الضغط على "دخول النظام" الآن.';
+      infoBox.classList.remove('hidden');
+    }
+
+    function resetSystemFresh() {
+      if (state.currentUser?.role !== 'admin') return;
+      const keepUser = state.currentUser;
+      state.employees = seedInitialEmployees();
+      state.vehicles = seedInitialVehicles();
+      state.requests = [];
+      state.attendance = [];
+      state.payrollAdjustments = {};
+      state.selectedPreviewEmpId = state.employees[0]?.id || null;
+      state.currentUser = keepUser;
+      saveState();
+      renderAccessView();
+      showAlert('تمت إعادة ضبط البيانات والأسطول والحسابات الافتراضية.', 'info');
+    }
+
+    function quickFillLogin(username, password, autoSubmit = false) {
+      document.getElementById('loginUsername').value = username;
+      document.getElementById('loginPassword').value = password;
+      document.getElementById('loginErrorBox').classList.add('hidden');
+      document.getElementById('loginInfoBox').classList.add('hidden');
+      if (autoSubmit) {
+        authenticateCredentials(username, password);
+      }
+    }
+
+    function showAlert(message, type = 'success') {
+      const box = document.getElementById('appAlert');
+      const map = {
+        success: 'bg-amber-50 text-slate-900 border border-amber-200',
+        error: 'bg-rose-50 text-rose-800 border border-rose-200',
+        info: 'bg-slate-100 text-slate-800 border border-slate-300'
+      };
+      box.className = `rounded-xl p-3.5 text-xs font-medium ${map[type] || map.info}`;
+      box.textContent = message;
+      box.classList.remove('hidden');
+    }
+
+    function updateSystemDateDisplay() {
+      const label = document.getElementById('currentSystemDateLabel');
+      if (!label) return;
+      const now = new Date();
+      label.textContent = `تاريخ اليوم: ${now.toLocaleDateString('ar-SA', { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' })}`;
+    }
+
+    function updateFormGrossPreview() {
+      const basic = Number(document.getElementById('empBasicSalary')?.value || 0);
+      const housing = Number(document.getElementById('empHousingAllowance')?.value || 0);
+      const transport = Number(document.getElementById('empTransportAllowance')?.value || 0);
+      const other = Number(document.getElementById('empOtherAllowance')?.value || 0);
+      const total = basic + housing + transport + other;
+      const el = document.getElementById('formComputedGrossLabel');
+      if (el) {
+        el.textContent = `الراتب الإجمالي: ${total.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+      }
+    }
+
+    function authenticateCredentials(rawUser, rawPass) {
+      const inputUser = normalizeCred(rawUser);
+      const inputPass = String(rawPass ?? '').trim();
+      const errBox = document.getElementById('loginErrorBox');
+      const infoBox = document.getElementById('loginInfoBox');
+
+      if (!inputUser || !inputPass) {
+        errBox.textContent = 'يرجى إدخال اسم المستخدم وكلمة المرور.';
+        errBox.classList.remove('hidden');
+        return;
+      }
+
+      if (inputUser === normalizeCred(ADMIN_ACCOUNT.username) && inputPass === String(ADMIN_ACCOUNT.password).trim()) {
+        state.currentUser = {
+          id: ADMIN_ACCOUNT.id,
+          fullName: ADMIN_ACCOUNT.fullName,
+          username: ADMIN_ACCOUNT.username,
+          role: 'admin'
+        };
+        state.adminTab = 'admin';
+        if (!state.selectedPreviewEmpId && state.employees.length > 0) {
+          state.selectedPreviewEmpId = state.employees[0].id;
+        }
+        errBox.classList.add('hidden');
+        infoBox.classList.add('hidden');
+        document.getElementById('loginForm').reset();
+        saveState();
+        renderAccessView();
+        return;
+      }
+
+      const matchedEmp = state.employees.find(
+        (e) => normalizeCred(e.username) === inputUser && String(e.password ?? '').trim() === inputPass
+      );
+
+      if (matchedEmp) {
+        state.currentUser = {
+          id: matchedEmp.id,
+          fullName: matchedEmp.fullName,
+          username: matchedEmp.username,
+          role: 'employee'
+        };
+        errBox.classList.add('hidden');
+        infoBox.classList.add('hidden');
+        document.getElementById('loginForm').reset();
+        saveState();
+        renderAccessView();
+        return;
+      }
+
+      errBox.textContent = `تعذر الدخول بالبيانات المدخلة (${inputUser}). تأكد من أن اسم المستخدم admin أو emp1 أو emp2 وكلمة المرور 123456، أو اضغط "استعادة الحسابات الافتراضية".`;
+      errBox.classList.remove('hidden');
+    }
+
+    function handleLogin(event) {
+      event.preventDefault();
+      authenticateCredentials(
+        document.getElementById('loginUsername').value,
+        document.getElementById('loginPassword').value
+      );
+    }
+
+    function handleLogout() {
+      state.currentUser = null;
+      document.getElementById('appAlert').classList.add('hidden');
+      saveState();
+      renderAccessView();
+    }
+
+    function setAdminTab(tab) {
+      if (state.currentUser?.role !== 'admin') return;
+      state.adminTab = tab;
+      saveState();
+      renderAccessView();
+    }
+
+    function renderAccessView() {
+      updateSystemDateDisplay();
+      const loginScreen = document.getElementById('loginScreen');
+      const authApp = document.getElementById('authenticatedApp');
+
+      if (!state.currentUser) {
+        loginScreen.classList.remove('hidden');
+        authApp.classList.add('hidden');
+        return;
+      }
+
+      loginScreen.classList.add('hidden');
+      authApp.classList.remove('hidden');
+
+      const isAdmin = state.currentUser.role === 'admin';
+      document.getElementById('activeUserTitle').textContent = state.currentUser.fullName;
+
+      const badge = document.getElementById('activeRoleBadge');
+      badge.textContent = isAdmin ? 'صلاحية المدير (تحكم كامل)' : 'حساب موظف (صفحتي فقط)';
+      badge.className = isAdmin
+        ? 'px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-50 text-amber-900 border border-amber-200'
+        : 'px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200';
+
+      document.getElementById('adminModeSwitchers').classList.toggle('hidden', !isAdmin);
+      document.getElementById('adminPreviewSelectorBox').classList.toggle('hidden', !isAdmin);
+
+      if (isAdmin) {
+        const showMobile = state.adminTab === 'mobile';
+        document.getElementById('adminSection').classList.toggle('hidden', showMobile);
+        document.getElementById('mobileSection').classList.toggle('hidden', !showMobile);
+
+        document.getElementById('btnShowAdmin').className = !showMobile
+          ? 'px-4 py-2 rounded-xl sama-btn-primary font-semibold transition'
+          : 'px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 font-semibold transition';
+
+        document.getElementById('btnShowMobile').className = showMobile
+          ? 'px-4 py-2 rounded-xl sama-btn-primary font-semibold transition'
+          : 'px-4 py-2 rounded-xl border border-slate-300 bg-white text-slate-700 hover:bg-slate-50 font-semibold transition';
+
+        updateFormGrossPreview();
+        renderKpis();
+        renderFleetList();
+        renderPayrollSheet();
+        renderEmployeesList();
+        renderAdminRequests();
+        renderAttendanceLogs();
+        renderMobileEmployeePage();
+      } else {
+        document.getElementById('adminSection').classList.add('hidden');
+        document.getElementById('mobileSection').classList.remove('hidden');
+        renderMobileEmployeePage();
+      }
+    }
+
+    function resetVehicleForm() {
+      document.getElementById('vehicleForm').reset();
+      document.getElementById('vehId').value = '';
+      document.getElementById('vehBranchId').value = 'hq';
+      document.getElementById('vehStatus').value = 'rented';
+    }
+
+    function editVehicle(vehId) {
+      if (state.currentUser?.role !== 'admin') return;
+      const veh = state.vehicles.find((v) => v.id === vehId);
+      if (!veh) return;
+      document.getElementById('vehId').value = veh.id;
+      document.getElementById('vehPlate').value = veh.plate;
+      document.getElementById('vehModel').value = veh.model;
+      document.getElementById('vehBranchId').value = BRANCHES[veh.branchId] ? veh.branchId : 'hq';
+      document.getElementById('vehStatus').value = veh.status || 'available';
+      document.getElementById('vehRenter').value = veh.renter || '';
+      document.getElementById('vehDueDate').value = veh.dueDate || '';
+    }
+
+    function handleSaveVehicle(event) {
+      event.preventDefault();
+      if (state.currentUser?.role !== 'admin') return;
+
+      const plate = document.getElementById('vehPlate').value.trim();
+      const model = document.getElementById('vehModel').value.trim();
+      if (!plate || !model) {
+        showAlert('يرجى إدخال رقم اللوحة ونوع المركبة.', 'error');
+        return;
+      }
+
+      const existingId = document.getElementById('vehId').value.trim();
+      const vehObj = {
+        id: existingId || `veh-${Date.now()}`,
+        plate,
+        model,
+        branchId: document.getElementById('vehBranchId').value || 'hq',
+        status: document.getElementById('vehStatus').value || 'available',
+        renter: document.getElementById('vehRenter').value.trim(),
+        dueDate: document.getElementById('vehDueDate').value || ''
+      };
+
+      if (existingId) {
+        state.vehicles = state.vehicles.map((v) => (v.id === existingId ? vehObj : v));
+      } else {
+        state.vehicles = [vehObj, ...state.vehicles];
+      }
+
+      saveState();
+      resetVehicleForm();
+      renderFleetList();
+      showAlert(`تم حفظ بيانات المركبة (${vehObj.plate} - ${vehObj.model}).`, 'success');
+    }
+
+    function quickToggleVehicleStatus(vehId, newStatus) {
+      if (state.currentUser?.role !== 'admin') return;
+      const veh = state.vehicles.find((v) => v.id === vehId);
+      if (!veh) return;
+      veh.status = newStatus;
+      if (newStatus === 'available') {
+        veh.renter = 'جاهزة للتسليم';
+        veh.dueDate = '';
+      }
+      saveState();
+      renderFleetList();
+      showAlert(`تم تحديث حالة المركبة (${veh.plate}).`, 'success');
+    }
+
+    function renderFleetList() {
+      const total = state.vehicles.length;
+      const rented = state.vehicles.filter((v) => v.status === 'rented').length;
+      const available = state.vehicles.filter((v) => v.status === 'available').length;
+      const maintenance = state.vehicles.filter((v) => v.status === 'maintenance').length;
+
+      document.getElementById('fleetTotalCount').textContent = String(total);
+      document.getElementById('fleetRentedCount').textContent = String(rented);
+      document.getElementById('fleetAvailableCount').textContent = String(available);
+      document.getElementById('fleetMaintenanceCount').textContent = String(maintenance);
+
+      const branchFilter = document.getElementById('fleetBranchFilter')?.value || 'all';
+      const statusFilter = document.getElementById('fleetStatusFilter')?.value || 'all';
+      const container = document.getElementById('fleetListContainer');
+
+      const filtered = state.vehicles.filter((v) =>
+        (branchFilter === 'all' || v.branchId === branchFilter) &&
+        (statusFilter === 'all' || v.status === statusFilter)
+      );
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p class="text-slate-400 py-2">لا توجد مركبات مطابقة للفلتر المحدد.</p>';
+        return;
+      }
+
+      const statusMeta = {
+        rented: ['مؤجرة', 'bg-amber-100 text-amber-900 border border-amber-200'],
+        available: ['متاحة', 'bg-emerald-100 text-emerald-900 border border-emerald-200'],
+        maintenance: ['في الصيانة', 'bg-rose-100 text-rose-800 border border-rose-200']
+      };
+
+      container.innerHTML = filtered.map((veh) => {
+        const branchName = BRANCHES[veh.branchId]?.name || 'الإدارة العامة';
+        const [sLabel, sCls] = statusMeta[veh.status] || ['متاحة', 'bg-slate-100 text-slate-800'];
+        return `<div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/90">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <strong class="text-sm text-slate-900">${veh.model}</strong>
+              <span class="px-2.5 py-0.5 rounded-md bg-white border border-slate-300 font-bold text-slate-800">${veh.plate}</span>
+              <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-600">${branchName}</span>
+              <span class="px-2.5 py-0.5 rounded-full font-semibold ${sCls}">${sLabel}</span>
+            </div>
+            <p class="text-slate-600">
+              ${veh.renter ? `المستأجر / الحالة: <strong>${veh.renter}</strong>` : 'بدون مستأجر حالي'}
+              ${veh.dueDate ? ` • الموعد / الانتهاء: <strong>${veh.dueDate}</strong>` : ''}
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-1.5">
+            ${veh.status !== 'rented'
+              ? `<button type="button" onclick="quickToggleVehicleStatus('${veh.id}', 'rented')" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-950 font-semibold">تأجير</button>`
+              : `<button type="button" onclick="quickToggleVehicleStatus('${veh.id}', 'available')" class="px-2.5 py-1 rounded-lg bg-emerald-100 hover:bg-emerald-200 text-emerald-950 font-semibold">إرجاع / متاحة</button>`
+            }
+            <button type="button" onclick="editVehicle('${veh.id}')" class="px-3 py-1 rounded-lg sama-btn-primary font-semibold">تعديل</button>
+          </div>
+        </div>`;
+      }).join('');
+    }
+
+    function calcEndOfService(totalSalary, hireDate) {
+      const salary = Number(totalSalary || 0);
+      if (!salary || !hireDate) return 0;
+
+      const start = new Date(`${hireDate}T00:00:00`);
+      const now = new Date();
+      if (Number.isNaN(start.getTime())) return 0;
+
+      const diffDays = Math.max(0, (now - start) / (1000 * 60 * 60 * 24));
+      const serviceYears = diffDays / 360;
+
+      const amount =
+        serviceYears <= 5
+          ? salary * 0.5 * serviceYears
+          : salary * 0.5 * 5 + salary * 1.0 * (serviceYears - 5);
+
+      return Number(amount.toFixed(2));
+    }
+
+    function getPayrollRowData(empId, monthKey) {
+      const key = `${monthKey}__${empId}`;
+      const saved = state.payrollAdjustments[key] || {};
+      return {
+        deduction: Number(saved.deduction || 0)
+      };
+    }
+
+    function savePayrollRow(empId) {
+      if (state.currentUser?.role !== 'admin') return;
+      const monthKey = document.getElementById('payrollMonthInput').value || '2026-12';
+      const dedInput = document.getElementById(`payDed_${empId}`);
+      const deduction = Math.max(0, Number(dedInput?.value || 0));
+
+      state.payrollAdjustments[`${monthKey}__${empId}`] = { deduction };
+      saveState();
+      renderPayrollSheet();
+      showAlert(`تم تحديث خصومات مسير الراتب لشهر (${monthKey}).`, 'success');
+    }
+
+    function openPayslipModal(empId, monthKey) {
+      const emp = state.employees.find((e) => e.id === empId);
+      if (!emp) return;
+
+      const activeMonth = monthKey || document.getElementById('payrollMonthInput')?.value || '2026-12';
+      const branch = BRANCHES[emp.branchId] || BRANCHES.hq;
+      const basic = Number(emp.basicSalary || 0);
+      const housing = Number(emp.housingAllowance || 0);
+      const transport = Number(emp.transportAllowance || 0);
+      const other = Number(emp.otherAllowance || 0);
+      const gross = basic + housing + transport + other;
+      const { deduction } = getPayrollRowData(emp.id, activeMonth);
+      const net = Math.max(0, gross - deduction);
+
+      document.getElementById('psMonthLabel').textContent = `الشهر: ${activeMonth}`;
+      document.getElementById('psEmpName').textContent = emp.fullName;
+      document.getElementById('psEmpCode').textContent = emp.code;
+      document.getElementById('psBranchName').textContent = branch.name;
+      document.getElementById('psNationality').textContent = emp.nationality || '-';
+      document.getElementById('psHireDate').textContent = emp.hireDate || '-';
+      document.getElementById('psLeaveBalance').textContent = `${emp.leaveBalance} يوم`;
+
+      document.getElementById('psBasicSalary').textContent = `${basic.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+      document.getElementById('psHousingAllowance').textContent = `${housing.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+      document.getElementById('psTransportAllowance').textContent = `${transport.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+      document.getElementById('psOtherAllowance').textContent = `${other.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+      document.getElementById('psGrossSalary').textContent = `${gross.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+      document.getElementById('psDeductionAmount').textContent = `${deduction.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+      document.getElementById('psNetSalary').textContent = `${net.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+      document.getElementById('psGeneratedAt').textContent = `تاريخ الإصدار: ${new Date().toLocaleDateString('ar-SA')}`;
+
+      document.getElementById('payslipModal').classList.remove('hidden');
+    }
+
+    function closePayslipModal() {
+      document.getElementById('payslipModal').classList.add('hidden');
+    }
+
+    function openMyPayslip() {
+      const emp = getTargetEmployeeForPage();
+      if (!emp) {
+        showAlert('تعذر العثور على بيانات الموظف.', 'error');
+        return;
+      }
+      const monthKey = document.getElementById('payrollMonthInput')?.value || '2026-12';
+      openPayslipModal(emp.id, monthKey);
+    }
+
+    function renderPayrollSheet() {
+      const monthKey = document.getElementById('payrollMonthInput')?.value || '2026-12';
+      const branchFilter = document.getElementById('payrollBranchFilter')?.value || 'all';
+      const tbody = document.getElementById('payrollTableBody');
+      if (!tbody) return;
+
+      const list = state.employees.filter((e) => branchFilter === 'all' || e.branchId === branchFilter);
+
+      let basicSum = 0;
+      let housingSum = 0;
+      let transportSum = 0;
+      let otherSum = 0;
+      let netSum = 0;
+
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="py-4 px-3 text-center text-slate-400">لا يوجد موظفون في هذا الفرع.</td></tr>';
+      } else {
+        tbody.innerHTML = list.map((emp) => {
+          const branch = BRANCHES[emp.branchId] || BRANCHES.hq;
+          const basic = Number(emp.basicSalary || 0);
+          const housing = Number(emp.housingAllowance || 0);
+          const transport = Number(emp.transportAllowance || 0);
+          const other = Number(emp.otherAllowance || 0);
+          const gross = basic + housing + transport + other;
+          const { deduction } = getPayrollRowData(emp.id, monthKey);
+          const net = Math.max(0, gross - deduction);
+
+          basicSum += basic;
+          housingSum += housing;
+          transportSum += transport;
+          otherSum += other;
+          netSum += net;
+
+          return `<tr class="hover:bg-slate-50/80">
+            <td class="py-2.5 px-2.5">
+              <strong class="text-slate-900 block">${emp.fullName}</strong>
+              <span class="text-[11px] text-slate-500">${emp.code} • ${branch.name}</span>
+            </td>
+            <td class="py-2.5 px-2.5 text-slate-800">${basic.toLocaleString('ar-SA', { minimumFractionDigits: 2 })}</td>
+            <td class="py-2.5 px-2.5 text-slate-800">${housing.toLocaleString('ar-SA', { minimumFractionDigits: 2 })}</td>
+            <td class="py-2.5 px-2.5 text-slate-800">${transport.toLocaleString('ar-SA', { minimumFractionDigits: 2 })}</td>
+            <td class="py-2.5 px-2.5 text-amber-800 font-medium">${other.toLocaleString('ar-SA', { minimumFractionDigits: 2 })}</td>
+            <td class="py-2.5 px-2.5 font-semibold text-slate-900">${gross.toLocaleString('ar-SA', { minimumFractionDigits: 2 })}</td>
+            <td class="py-2.5 px-2.5">
+              <input id="payDed_${emp.id}" type="number" step="0.01" min="0" value="${deduction}"
+                class="w-20 sama-input px-2 py-1 text-xs">
+            </td>
+            <td class="py-2.5 px-2.5 font-bold text-amber-800">${net.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س</td>
+            <td class="py-2.5 px-2.5">
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="savePayrollRow('${emp.id}')"
+                  class="px-2 py-1 rounded-lg sama-btn-primary font-semibold">حفظ</button>
+                <button type="button" onclick="openPayslipModal('${emp.id}', '${monthKey}')"
+                  class="px-2 py-1 rounded-lg border border-amber-300 bg-amber-50 hover:bg-amber-100 text-amber-900 font-semibold">قسيمة</button>
+              </div>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+
+      document.getElementById('payrollBasicSum').textContent = `${basicSum.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+      document.getElementById('payrollHousingSum').textContent = `${housingSum.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+      document.getElementById('payrollTransportSum').textContent = `${transportSum.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+      document.getElementById('payrollOtherSum').textContent = `${otherSum.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+      document.getElementById('payrollNetSum').textContent = `${netSum.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+    }
+
+    function exportPayrollCsv() {
+      const monthKey = document.getElementById('payrollMonthInput')?.value || '2026-12';
+      const branchFilter = document.getElementById('payrollBranchFilter')?.value || 'all';
+      const list = state.employees.filter((e) => branchFilter === 'all' || e.branchId === branchFilter);
+
+      const headers = [
+        'الرقم الوظيفي',
+        'اسم الموظف',
+        'الموقع',
+        'الراتب الأساسي',
+        'بدل السكن',
+        'بدل النقل',
+        'بدلات أخرى',
+        'الراتب الإجمالي',
+        'الخصومات والسلف',
+        'الصافي المستحق'
+      ];
+
+      const rows = list.map((emp) => {
+        const branchName = BRANCHES[emp.branchId]?.name || 'الإدارة العامة';
+        const basic = Number(emp.basicSalary || 0);
+        const housing = Number(emp.housingAllowance || 0);
+        const transport = Number(emp.transportAllowance || 0);
+        const other = Number(emp.otherAllowance || 0);
+        const gross = basic + housing + transport + other;
+        const { deduction } = getPayrollRowData(emp.id, monthKey);
+        const net = Math.max(0, gross - deduction);
+        return [
+          emp.code,
+          emp.fullName,
+          branchName,
+          basic.toFixed(2),
+          housing.toFixed(2),
+          transport.toFixed(2),
+          other.toFixed(2),
+          gross.toFixed(2),
+          deduction.toFixed(2),
+          net.toFixed(2)
+        ];
+      });
+
+      const csvContent = '\uFEFF' + [headers, ...rows]
+        .map((r) => r.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+        .join('\n');
+
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `payroll_${monthKey}.csv`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showAlert(`تم تصدير ملف مسير الرواتب التفصيلي لشهر (${monthKey}).`, 'success');
+    }
+
+    function distanceMeters(lat1, lon1, lat2, lon2) {
+      const toRad = (d) => (d * Math.PI) / 180;
+      const R = 6371000;
+      const dLat = toRad(lat2 - lat1);
+      const dLon = toRad(lon2 - lon1);
+      const a = Math.sin(dLat / 2) ** 2 + Math.cos(toRad(lat1)) * Math.cos(toRad(lat2)) * Math.sin(dLon / 2) ** 2;
+      return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+    }
+
+    function onBranchSelectionChange() {
+      const id = document.getElementById('empBranchId').value;
+      const b = BRANCHES[id] || BRANCHES.hq;
+      document.getElementById('branchCoordHint').textContent =
+        `إحداثيات ${b.name} الافتراضية: (${b.latitude}, ${b.longitude}) — نطاق السماح ${b.radius}م.`;
+    }
+
+    function applyBranchCoordinates() {
+      const id = document.getElementById('empBranchId').value;
+      const b = BRANCHES[id] || BRANCHES.hq;
+      document.getElementById('empLat').value = b.latitude;
+      document.getElementById('empLng').value = b.longitude;
+      document.getElementById('empRadius').value = b.radius;
+      showAlert(`تمت مطابقة إحداثيات ${b.name}.`, 'info');
+    }
+
+    function captureCurrentGpsForEmployee() {
+      if (!navigator.geolocation) {
+        showAlert('الجهاز أو المتصفح لا يدعم تحديد الموقع الجغرافي.', 'error');
+        return;
+      }
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          document.getElementById('empLat').value = Number(pos.coords.latitude).toFixed(6);
+          document.getElementById('empLng').value = Number(pos.coords.longitude).toFixed(6);
+          if (!document.getElementById('empRadius').value) document.getElementById('empRadius').value = 150;
+          showAlert('تم التقاط موقعك الحالي بنجاح.', 'success');
+        },
+        (err) => showAlert(`تعذر التقاط الموقع: ${err.message}`, 'error'),
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function resetEmployeeForm() {
+      document.getElementById('employeeForm').reset();
+      document.getElementById('empId').value = '';
+      document.getElementById('empBranchId').value = 'hq';
+      document.getElementById('empBasicSalary').value = '4000';
+      document.getElementById('empHousingAllowance').value = '1000';
+      document.getElementById('empTransportAllowance').value = '500';
+      document.getElementById('empOtherAllowance').value = '0';
+      document.getElementById('empLeaveBalance').value = '21';
+      document.getElementById('empFormTitle').textContent = 'إضافة موظف جديد وهيكلة راتبه وموقعه';
+      updateFormGrossPreview();
+      onBranchSelectionChange();
+    }
+
+    function editEmployee(empId) {
+      if (state.currentUser?.role !== 'admin') return;
+      const emp = state.employees.find((e) => e.id === empId);
+      if (!emp) return;
+
+      document.getElementById('empId').value = emp.id;
+      document.getElementById('empFullName').value = emp.fullName;
+      document.getElementById('empCode').value = emp.code;
+      document.getElementById('empNationality').value = emp.nationality || '';
+      document.getElementById('empUsername').value = emp.username || '';
+      document.getElementById('empPassword').value = emp.password || '';
+      document.getElementById('empHireDate').value = emp.hireDate || '';
+      document.getElementById('empBasicSalary').value = Number(emp.basicSalary || 0);
+      document.getElementById('empHousingAllowance').value = Number(emp.housingAllowance || 0);
+      document.getElementById('empTransportAllowance').value = Number(emp.transportAllowance || 0);
+      document.getElementById('empOtherAllowance').value = Number(emp.otherAllowance || 0);
+      document.getElementById('empLeaveBalance').value = emp.leaveBalance;
+      document.getElementById('empBranchId').value = BRANCHES[emp.branchId] ? emp.branchId : 'hq';
+      document.getElementById('empLat').value = emp.customLat ?? '';
+      document.getElementById('empLng').value = emp.customLng ?? '';
+      document.getElementById('empRadius').value = emp.customRadius ?? '';
+      document.getElementById('empFormTitle').textContent = `تعديل بيانات الموظف: ${emp.fullName}`;
+      updateFormGrossPreview();
+      onBranchSelectionChange();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function handleSaveEmployee(event) {
+      event.preventDefault();
+      if (state.currentUser?.role !== 'admin') {
+        showAlert('الحفظ متاح لحساب المدير فقط.', 'error');
+        return;
+      }
+
+      const fullName = document.getElementById('empFullName').value.trim();
+      const code = document.getElementById('empCode').value.trim();
+      const username = document.getElementById('empUsername').value.trim();
+      const password = document.getElementById('empPassword').value.trim();
+      const hireDate = document.getElementById('empHireDate').value;
+      const basicSalary = Math.max(0, Number(document.getElementById('empBasicSalary').value));
+      const housingAllowance = Math.max(0, Number(document.getElementById('empHousingAllowance').value || 0));
+      const transportAllowance = Math.max(0, Number(document.getElementById('empTransportAllowance').value || 0));
+      const otherAllowance = Math.max(0, Number(document.getElementById('empOtherAllowance').value || 0));
+      const leaveBalance = Number(document.getElementById('empLeaveBalance').value);
+
+      if (!fullName || !code || !username || !password || !hireDate || Number.isNaN(basicSalary)) {
+        showAlert('يرجى تعبئة جميع الحقول المطلوبة بشكل صحيح.', 'error');
+        return;
+      }
+
+      const existingId = document.getElementById('empId').value.trim();
+      const duplicateUser = state.employees.some(
+        (e) => normalizeCred(e.username) === normalizeCred(username) && e.id !== existingId
+      );
+      if (duplicateUser || normalizeCred(username) === normalizeCred(ADMIN_ACCOUNT.username)) {
+        showAlert(`اسم المستخدم (${username}) محجوز أو مستخدم بالفعل، اختر اسماً مختلفاً.`, 'error');
+        return;
+      }
+
+      const empObj = {
+        id: existingId || `emp-${Date.now()}`,
+        fullName,
+        code,
+        username,
+        password,
+        role: 'employee',
+        nationality: document.getElementById('empNationality').value.trim(),
+        hireDate,
+        basicSalary,
+        housingAllowance,
+        transportAllowance,
+        otherAllowance,
+        leaveBalance: Number.isNaN(leaveBalance) ? 21 : leaveBalance,
+        branchId: document.getElementById('empBranchId').value || 'hq',
+        customLat: document.getElementById('empLat').value.trim() ? Number(document.getElementById('empLat').value) : null,
+        customLng: document.getElementById('empLng').value.trim() ? Number(document.getElementById('empLng').value) : null,
+        customRadius: document.getElementById('empRadius').value.trim() ? Number(document.getElementById('empRadius').value) : null
+      };
+
+      if (existingId) {
+        state.employees = state.employees.map((e) => (e.id === existingId ? empObj : e));
+      } else {
+        state.employees = [empObj, ...state.employees];
+      }
+
+      state.selectedPreviewEmpId = empObj.id;
+
+      if (saveState()) {
+        resetEmployeeForm();
+        renderAccessView();
+        showAlert(`تم حفظ الموظف (${empObj.fullName}) وهيكلة راتبه بنجاح.`, 'success');
+      }
+    }
+
+    function selectMobileEmployee(empId) {
+      if (state.currentUser?.role !== 'admin') return;
+      state.selectedPreviewEmpId = empId;
+      saveState();
+      renderMobileEmployeePage();
+    }
+
+    function getTargetEmployeeForPage() {
+      if (!state.currentUser) return null;
+      if (state.currentUser.role === 'employee') {
+        return state.employees.find((e) => e.id === state.currentUser.id) || null;
+      }
+      return state.employees.find((e) => e.id === state.selectedPreviewEmpId) || state.employees[0] || null;
+    }
+
+    function recordAttendance(type) {
+      const emp = getTargetEmployeeForPage();
+      if (!emp) { showAlert('تعذر تحديد حساب الموظف.', 'error'); return; }
+      const branch = BRANCHES[emp.branchId] || BRANCHES.hq;
+      const targetLat = emp.customLat ?? branch.latitude;
+      const targetLng = emp.customLng ?? branch.longitude;
+      const allowedRadius = emp.customRadius ?? branch.radius;
+
+      if (!navigator.geolocation) {
+        showAlert('المتصفح لا يدعم GPS.', 'error');
+        return;
+      }
+
+      document.getElementById('mobileGpsBadge').textContent = 'جاري التحقق...';
+      navigator.geolocation.getCurrentPosition(
+        (pos) => {
+          const dist = Math.round(distanceMeters(pos.coords.latitude, pos.coords.longitude, targetLat, targetLng));
+          if (dist > allowedRadius) {
+            document.getElementById('mobileGpsBadge').textContent = 'خارج النطاق';
+            showAlert(`أنت خارج نطاق ${branch.name} المسموح (${dist}م من أصل ${allowedRadius}م).`, 'error');
+            return;
+          }
+
+          state.attendance.unshift({
+            id: `att-${Date.now()}`,
+            employeeId: emp.id,
+            employeeName: emp.fullName,
+            employeeCode: emp.code,
+            branchId: emp.branchId,
+            branchName: branch.name,
+            type,
+            lat: pos.coords.latitude,
+            lng: pos.coords.longitude,
+            distance: dist,
+            time: new Date().toISOString()
+          });
+
+          document.getElementById('mobileGpsBadge').textContent = `ضمن النطاق (${dist}م)`;
+          saveState();
+          renderAccessView();
+          showAlert(`تم تسجيل ${type === 'check_in' ? 'الحضور' : 'الانصراف'} بنجاح (${dist}م).`, 'success');
+        },
+        (err) => {
+          document.getElementById('mobileGpsBadge').textContent = 'تعذر الموقع';
+          showAlert(`تعذر تحديد الموقع: ${err.message}`, 'error');
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    }
+
+    function submitEmployeeRequest(event) {
+      event.preventDefault();
+      const emp = getTargetEmployeeForPage();
+      if (!emp) { showAlert('تعذر تحديد حساب الموظف.', 'error'); return; }
+
+      state.requests.unshift({
+        id: `req-${Date.now()}`,
+        employeeId: emp.id,
+        employeeName: emp.fullName,
+        employeeCode: emp.code,
+        branchId: emp.branchId,
+        type: document.getElementById('mReqType').value,
+        startDate: document.getElementById('mReqStart').value,
+        endDate: document.getElementById('mReqEnd').value,
+        days: Number(document.getElementById('mReqDays').value),
+        reason: document.getElementById('mReqReason').value.trim(),
+        status: 'pending'
+      });
+
+      document.getElementById('mobileLeaveForm').reset();
+      document.getElementById('mReqDays').value = '1';
+      saveState();
+      renderAccessView();
+      showAlert('تم إرسال الطلب إلى المدير بنجاح.', 'success');
+    }
+
+    function decideRequest(reqId, decision) {
+      if (state.currentUser?.role !== 'admin') return;
+      const req = state.requests.find((r) => r.id === reqId);
+      if (!req) return;
+      req.status = decision;
+
+      if (decision === 'approved' && req.type === 'leave') {
+        const emp = state.employees.find((e) => e.id === req.employeeId);
+        if (emp) emp.leaveBalance = Math.max(0, Number(emp.leaveBalance) - Number(req.days));
+      }
+
+      saveState();
+      renderAccessView();
+      showAlert(`تم ${decision === 'approved' ? 'اعتماد' : 'رفض'} الطلب.`, 'success');
+    }
+
+    function renderEmployeesList() {
+      const filter = document.getElementById('adminEmpBranchFilter').value;
+      const container = document.getElementById('employeesListContainer');
+      const list = state.employees.filter((e) => filter === 'all' || e.branchId === filter);
+
+      if (list.length === 0) {
+        container.innerHTML = '<p class="text-slate-400 py-2">لا يوجد موظفون في هذا الموقع.</p>';
+        return;
+      }
+
+      container.innerHTML = list.map((emp) => {
+        const branch = BRANCHES[emp.branchId] || BRANCHES.hq;
+        const gross = computeEmployeeGross(emp);
+        const eos = calcEndOfService(gross, emp.hireDate);
+        return `<div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/90">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <strong class="text-sm text-slate-900">${emp.fullName}</strong>
+              <span class="text-slate-500">(${emp.code})</span>
+              <span class="px-2 py-0.5 rounded-md bg-white border border-slate-200 text-slate-700">${branch.name}</span>
+              <span class="px-2 py-0.5 rounded-md bg-amber-50 text-amber-900 border border-amber-200">دخول: ${emp.username}</span>
+            </div>
+            <p class="text-slate-600">
+              الراتب الإجمالي: <strong>${gross.toLocaleString('ar-SA')} ر.س</strong>
+              (أساسي ${Number(emp.basicSalary || 0).toLocaleString('ar-SA')} • سكن ${Number(emp.housingAllowance || 0).toLocaleString('ar-SA')} • نقل ${Number(emp.transportAllowance || 0).toLocaleString('ar-SA')} • أخرى ${Number(emp.otherAllowance || 0).toLocaleString('ar-SA')}) •
+              رصيد الإجازات: <strong>${emp.leaveBalance} يوم</strong> •
+              نهاية الخدمة: <strong class="text-amber-800">${eos.toLocaleString('ar-SA')} ر.س</strong>
+            </p>
+          </div>
+          <button type="button" onclick="editEmployee('${emp.id}')"
+            class="px-3.5 py-1.5 rounded-lg sama-btn-primary font-semibold">
+            تعديل الموظف
+          </button>
+        </div>`;
+      }).join('');
+    }
+
+    function renderAdminRequests() {
+      const filter = document.getElementById('adminReqFilter').value;
+      const container = document.getElementById('adminRequestsContainer');
+      const list = state.requests.filter((r) => filter === 'all' || r.status === filter);
+
+      if (list.length === 0) {
+        container.innerHTML = '<p class="text-slate-400 py-2">لا توجد طلبات مطابقة للفلتر الحالي.</p>';
+        return;
+      }
+
+      const badges = {
+        pending: ['قيد المراجعة', 'bg-amber-100 text-amber-800'],
+        approved: ['معتمد', 'bg-emerald-100 text-emerald-900'],
+        rejected: ['مرفوض', 'bg-rose-100 text-rose-800']
+      };
+
+      container.innerHTML = list.map((req) => {
+        const [label, cls] = badges[req.status] || [req.status, 'bg-slate-100 text-slate-700'];
+        const branchName = BRANCHES[req.branchId]?.name || 'غير محدد';
+        return `<div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl border border-slate-200 bg-slate-50/90">
+          <div class="space-y-1">
+            <div class="flex flex-wrap items-center gap-2">
+              <strong class="text-sm text-slate-900">${req.employeeName}</strong>
+              <span class="px-2 py-0.5 rounded bg-white border border-slate-200">${branchName}</span>
+              <span class="px-2 py-0.5 rounded-full font-semibold ${cls}">${label}</span>
+            </div>
+            <p class="text-slate-700">
+              ${req.type === 'leave' ? 'طلب إجازة' : 'طلب استئذان'} • المدة: <strong>${req.days}</strong> • من ${req.startDate} إلى ${req.endDate}
+              ${req.reason ? `• السبب: ${req.reason}` : ''}
+            </p>
+          </div>
+          ${
+            req.status === 'pending'
+              ? `<div class="flex items-center gap-2">
+                  <button type="button" onclick="decideRequest('${req.id}', 'approved')"
+                    class="px-3 py-1.5 rounded-lg sama-btn-accent font-semibold">اعتماد</button>
+                  <button type="button" onclick="decideRequest('${req.id}', 'rejected')"
+                    class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-700 text-white font-semibold">رفض</button>
+                </div>`
+              : '<span class="text-slate-400">تمت المعالجة</span>'
+          }
+        </div>`;
+      }).join('');
+    }
+
+    function renderAttendanceLogs() {
+      const branchFilter = document.getElementById('attBranchFilter').value;
+      const dateFilter = document.getElementById('attDateFilter').value;
+      const container = document.getElementById('attendanceLogsContainer');
+
+      const list = state.attendance.filter((item) => {
+        const d = new Date(item.time);
+        const itemDate = Number.isNaN(d.getTime()) ? '' : `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
+        return (branchFilter === 'all' || item.branchId === branchFilter) &&
+               (!dateFilter || itemDate === dateFilter);
+      });
+
+      if (list.length === 0) {
+        container.innerHTML = '<p class="text-slate-400 py-2">لا توجد سجلات حضور أو انصراف بعد.</p>';
+        return;
+      }
+
+      container.innerHTML = list.map((item) => {
+        const mapUrl = `https://www.google.com/maps?q=${item.lat},${item.lng}`;
+        return `<div class="p-3.5 rounded-xl border border-slate-200 bg-slate-50/90 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <strong class="text-sm text-slate-900">${item.employeeName}</strong>
+            <span class="text-slate-500">(${item.employeeCode})</span>
+            <span class="mx-1 px-2 py-0.5 rounded bg-white border border-slate-200">${item.branchName}</span>
+            <span class="px-2 py-0.5 rounded-full font-semibold ${item.type === 'check_in' ? 'bg-amber-100 text-amber-900' : 'bg-slate-200 text-slate-800'}">
+              ${item.type === 'check_in' ? 'حضور' : 'انصراف'}
+            </span>
+            <span class="block text-slate-600 mt-1">
+              الوقت: ${new Date(item.time).toLocaleString('ar-SA')} • المسافة: <strong>${item.distance}م</strong>
+            </span>
+          </div>
+          <a href="${mapUrl}" target="_blank" rel="noopener noreferrer" class="text-amber-700 hover:underline font-semibold">
+            عرض الموقع على الخريطة
+          </a>
+        </div>`;
+      }).join('');
+    }
+
+    function renderMobileEmployeePage() {
+      const emp = getTargetEmployeeForPage();
+      const selector = document.getElementById('mobileEmpSelector');
+      if (state.currentUser?.role === 'admin') {
+        selector.innerHTML = state.employees.map((e) =>
+          `<option value="${e.id}" ${e.id === emp?.id ? 'selected' : ''}>${e.fullName} (${e.code})</option>`
+        ).join('');
+      }
+
+      if (!emp) {
+        document.getElementById('mobileEmpName').textContent = 'لا يوجد ملف موظف';
+        return;
+      }
+
+      const branch = BRANCHES[emp.branchId] || BRANCHES.hq;
+      const lat = emp.customLat ?? branch.latitude;
+      const lng = emp.customLng ?? branch.longitude;
+      const radius = emp.customRadius ?? branch.radius;
+      const gross = computeEmployeeGross(emp);
+
+      document.getElementById('mobileEmpName').textContent = emp.fullName;
+      document.getElementById('mobileEmpBranchBadge').textContent = branch.name;
+      document.getElementById('mobileLocationDesc').textContent =
+        `الموقع المعتمد: ${branch.name} • نطاق السماح ${radius}م (${Number(lat).toFixed(4)}, ${Number(lng).toFixed(4)})`;
+
+      document.getElementById('roSalary').textContent = `${gross.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+      document.getElementById('roLeave').textContent = `${emp.leaveBalance} يوم`;
+      document.getElementById('roHire').textContent = emp.hireDate || '-';
+      document.getElementById('roEos').textContent = `${calcEndOfService(gross, emp.hireDate).toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+
+      const myReqs = state.requests.filter((r) => r.employeeId === emp.id);
+      const reqBox = document.getElementById('mobileMyRequests');
+      const statusMap = {
+        pending: ['قيد المراجعة', 'bg-amber-100 text-amber-800'],
+        approved: ['معتمد', 'bg-emerald-100 text-emerald-900'],
+        rejected: ['مرفوض', 'bg-rose-100 text-rose-800']
+      };
+
+      reqBox.innerHTML = myReqs.length === 0
+        ? '<p class="text-slate-400">لا توجد طلبات مسجلة.</p>'
+        : myReqs.map((r) => {
+            const [lbl, cls] = statusMap[r.status] || [r.status, 'bg-slate-100 text-slate-700'];
+            return `<div class="flex items-center justify-between p-2.5 rounded-xl bg-white border border-slate-200">
+              <div>
+                <strong>${r.type === 'leave' ? 'إجازة' : 'استئذان'} (${r.days})</strong>
+                <span class="block text-[11px] text-slate-500">${r.startDate} إلى ${r.endDate}</span>
+              </div>
+              <span class="px-2 py-0.5 rounded-full text-[11px] font-semibold ${cls}">${lbl}</span>
+            </div>`;
+          }).join('');
+    }
+
+    function renderKpis() {
+      document.getElementById('kpiEmployeesCount').textContent = String(state.employees.length);
+      document.getElementById('kpiPendingRequests').textContent = String(state.requests.filter((r) => r.status === 'pending').length);
+      document.getElementById('kpiAttendanceCount').textContent = String(state.attendance.length);
+      const totalPayroll = state.employees.reduce((sum, e) => sum + computeEmployeeGross(e), 0);
+      document.getElementById('kpiTotalPayroll').textContent = `${totalPayroll.toLocaleString('ar-SA', { minimumFractionDigits: 2 })} ر.س`;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSavedLogo();
+      loadState();
+      updateFormGrossPreview();
+      onBranchSelectionChange();
+      renderAccessView();
+    });
+  </script>
+</body>
+</html>
