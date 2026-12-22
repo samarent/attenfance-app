@@ -162,12 +162,32 @@ async function initialize() {
     byId('forgot-password').disabled = true;
     return;
   }
-  const { data, error } = await client.auth.getSession();
-  if (error) throw error;
-  session = data.session;
+  const params = new URLSearchParams(location.search);
+  const hashParams = new URLSearchParams(location.hash.replace(/^#/, ''));
+  const authCode = params.get('code');
+  const authError = params.get('error_description') || hashParams.get('error_description');
+  const recoveryFlow = params.get('type') === 'recovery'
+    || hashParams.get('type') === 'recovery'
+    || hashParams.get('access_token')
+    || authCode
+    || /recovery/.test(location.hash);
+
+  if (authError) {
+    setLoginError(authError.replace(/\+/g, ' '));
+  }
+
+  if (authCode) {
+    const { data, error } = await client.auth.exchangeCodeForSession(authCode);
+    if (error) throw error;
+    session = data.session;
+  } else {
+    const { data, error } = await client.auth.getSession();
+    if (error) throw error;
+    session = data.session;
+  }
+
   if (!session) return;
-  const inviteFlow = /type=(invite|recovery)/.test(location.hash);
-  if (inviteFlow) {
+  if (recoveryFlow || /recovery/.test(location.hash)) {
     byId('login').classList.add('hidden');
     byId('password-setup').classList.remove('hidden');
     byId('password-setup').classList.add('flex');
@@ -566,7 +586,9 @@ byId('login-form').addEventListener('submit', async event => {
 byId('forgot-password').addEventListener('click', () => run(async () => {
   const email = byId('login-email').value.trim();
   if (!email) throw new Error('أدخل بريدك الإلكتروني أولاً.');
-  const { error } = await client.auth.resetPasswordForEmail(email, { redirectTo: location.origin + location.pathname });
+  const { error } = await client.auth.resetPasswordForEmail(email, {
+    redirectTo: 'https://samarent.github.io/attenfance-app/',
+  });
   if (error) throw error;
   showToast('إذا كان البريد مسجلاً، فسيصلك رابط إعادة تعيين كلمة المرور.');
 }));
